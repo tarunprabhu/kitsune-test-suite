@@ -1,0 +1,62 @@
+CUDA: Initializing Kitsune runtime (common)
+CUDA: Initialized Kitsune runtime (common)
+CUDA: Initializing Kitsune runtime (cuda)
+CUDA: Initialized Kitsune runtime (cuda)
+CUDA: Done
+CUDA: Finalizing Kitsune runtime (cuda)
+CUDA: Finalized Kitsune runtime (cuda)
+CUDA: Finalizing Kitsune runtime (common)
+CUDA: Finalized Kitsune runtime (common)
+
+HIP: Initializing Kitsune runtime (common)
+HIP: Initialized Kitsune runtime (common)
+HIP: Initializing Kitsune runtime (hip)
+HIP: Initialized Kitsune runtime (hip)
+HIP: Done
+HIP: Finalizing Kitsune runtime (hip)
+HIP: Finalized Kitsune runtime (hip)
+HIP: Finalizing Kitsune runtime (common)
+HIP: Finalized Kitsune runtime (common)
+
+OPENCILK: Initializing Kitsune runtime (common)
+OPENCILK: Initialized Kitsune runtime (common)
+OPENCILK: Initializing Kitsune runtime (opencilk)
+OPENCILK: Initialized Kitsune runtime (opencilk)
+OPENCILK: Done
+OPENCILK: Finalizing Kitsune runtime (opencilk)
+OPENCILK: Finalized Kitsune runtime (opencilk)
+OPENCILK: Finalizing Kitsune runtime (common)
+OPENCILK: Finalized Kitsune runtime (common)
+
+OPENMP: Initializing Kitsune runtime (common)
+OPENMP: Initialized Kitsune runtime (common)
+OPENMP: Initializing Kitsune runtime (openmp)
+OPENMP: Initialized Kitsune runtime (openmp)
+OPENMP: Done
+OPENMP: Finalizing Kitsune runtime (openmp)
+OPENMP: Finalized Kitsune runtime (openmp)
+OPENMP: Finalizing Kitsune runtime (common)
+OPENMP: Finalized Kitsune runtime (common)
+
+PTHREADS: Initializing Kitsune runtime (common)
+PTHREADS: Initialized Kitsune runtime (common)
+PTHREADS: Initializing Kitsune runtime (pthreads)
+PTHREADS: Initialized Kitsune runtime (pthreads)
+PTHREADS: Done
+PTHREADS: Finalizing Kitsune runtime (pthreads)
+PTHREADS: Finalized Kitsune runtime (pthreads)
+PTHREADS: Finalizing Kitsune runtime (common)
+PTHREADS: Finalized Kitsune runtime (common)
+
+QTHREADS: Initializing Kitsune runtime (common)
+QTHREADS: Initialized Kitsune runtime (common)
+QTHREADS: Initializing Kitsune runtime (qthreads)
+QTHREADS: Initialized Kitsune runtime (qthreads)
+QTHREADS: Done
+QTHREADS: Finalizing Kitsune runtime (qthreads)
+QTHREADS: Finalized Kitsune runtime (qthreads)
+QTHREADS: Finalizing Kitsune runtime (common)
+QTHREADS: Finalized Kitsune runtime (common)
+
+SERIAL: Done
+SERIAL-NOT: {{^.+$}}

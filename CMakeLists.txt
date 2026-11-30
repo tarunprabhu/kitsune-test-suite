@@ -389,6 +389,7 @@ list(APPEND CMAKE_MODULE_PATH "${COMPILER_BINDIR}/../lib/cmake/llvm")
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules")
 
 add_subdirectory(tools)
+add_subdirectory(core)
 
 configure_file(lit.site.cfg.py.in lit.site.cfg.py @ONLY)
 
