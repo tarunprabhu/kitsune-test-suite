@@ -391,6 +391,7 @@ list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules")
 add_subdirectory(tools)
 add_subdirectory(apps)
 add_subdirectory(core)
+add_subdirectory(suites)
 
 configure_file(lit.site.cfg.py.in lit.site.cfg.py @ONLY)
 
