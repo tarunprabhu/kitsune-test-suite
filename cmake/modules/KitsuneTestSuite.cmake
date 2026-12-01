@@ -134,6 +134,7 @@ endfunction()
 #
 function (register_test TARGET TT)
   add_executable(${TARGET})
+  add_dependencies(${TARGET} fpcmp)
 
   # Appending to the global targets allows us to set dependencies on the main
   # check target
