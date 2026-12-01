@@ -45,7 +45,7 @@ static void kernel_symm(int m, int n, float alpha, float beta, float *C_p,
   // note that due to Fortran array layout, the code below more closely
   // resembles upper triangular case in BLAS
   for (int i = 0; i < m; i++)
-    for (int j = 0; j < n; j++) {
+    forall (int j = 0; j < n; j++) {
       float temp2 = 0;
       for (int k = 0; k < i; k++) {
         C[k][j] += alpha * B[i][j] * A[i][k];

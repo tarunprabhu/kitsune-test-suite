@@ -47,7 +47,7 @@ static void kernel_lu(int n, float *A_p) {
       }
       A[i][j] /= A[j][j];
     }
-    for (int j = i; j < n; j++) {
+    forall (int j = i; j < n; j++) {
       for (int k = 0; k < i; k++) {
         A[i][j] -= A[i][k] * A[k][j];
       }

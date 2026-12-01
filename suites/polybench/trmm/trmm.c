@@ -37,7 +37,7 @@ static void kernel_trmm(int m, int n, float alpha, float *A_p, float *B_p) {
   //  A is MxM
   //  B is MxN
   for (int i = 0; i < m; i++) {
-    for (int j = 0; j < n; j++) {
+    forall (int j = 0; j < n; j++) {
       for (int k = i + 1; k < m; k++)
         B[i][j] += A[k][i] * B[k][j];
       B[i][j] = alpha * B[i][j];
