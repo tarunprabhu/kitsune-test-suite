@@ -76,7 +76,7 @@ int main(int argc, char **argv) {
 
   init(m, n, &float_n, data);
   kernel_correlation(m, n, float_n, data, corr, mean, stddev);
-  print2(m, m, corr);
+  print2f(m, m, corr);
 
   kfree(data);
   kfree(corr);

@@ -73,7 +73,7 @@ int main(int argc, char **argv) {
 
   init_array(ni, nj, nk, nl, &alpha, &beta, A, B, C, D);
   kernel_2mm(ni, nj, nk, nl, alpha, beta, tmp, A, B, C, D);
-  print2(ni, nl, D);
+  print2f(ni, nl, D);
 
   kfree(tmp);
   kfree(A);

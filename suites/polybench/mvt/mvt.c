@@ -38,9 +38,9 @@ static void kernel_mvt(int n, float *x1, float *x2, float *y1, float *y2,
 [[clang::noinline]]
 static void print_array(int n, float *x1, float *x2) {
   printf("x1\n");
-  print1(n, x1);
+  print1f(n, x1);
   printf("x2\n");
-  print1(n, x2);
+  print1f(n, x2);
 }
 
 int main(int argc, char **argv) {

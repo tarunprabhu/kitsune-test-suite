@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
 
   init_array(n, m, &alpha, &beta, C, A, B);
   kernel_syr2k(n, m, alpha, beta, C, A, B);
-  print2(n, n, C);
+  print2f(n, n, C);
 
   kfree(C);
   kfree(A);

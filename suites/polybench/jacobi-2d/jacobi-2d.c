@@ -43,7 +43,7 @@ int main(int argc, char **argv) {
 
   init_array(n, A, B);
   kernel_jacobi_2d(tsteps, n, A, B);
-  print2(n, n, A);
+  print2f(n, n, A);
 
   kfree(A);
   kfree(B);

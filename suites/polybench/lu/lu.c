@@ -47,7 +47,7 @@ static void kernel_lu(int n, float *A_p) {
       }
       A[i][j] /= A[j][j];
     }
-    for (int j = i; j < n; j++) {
+    forall (int j = i; j < n; j++) {
       for (int k = 0; k < i; k++) {
         A[i][j] -= A[i][k] * A[k][j];
       }
@@ -62,7 +62,7 @@ int main(int argc, char **argv) {
 
   init_array(n, A);
   kernel_lu(n, A);
-  print2(n, n, A);
+  print2f(n, n, A);
 
   kfree(A);
 

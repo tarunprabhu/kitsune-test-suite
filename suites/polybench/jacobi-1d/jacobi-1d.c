@@ -32,7 +32,7 @@ int main(int argc, char **argv) {
 
   init_array(n, A, B);
   kernel_jacobi_1d(tsteps, n, A, B);
-  print1(n, A);
+  print1f(n, A);
 
   kfree(A);
   kfree(B);

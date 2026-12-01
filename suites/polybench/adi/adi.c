@@ -91,7 +91,7 @@ int main(int argc, char **argv) {
 
   init_array(n, u);
   kernel_adi(tsteps, n, u, v, p, q);
-  print2(n, n, u);
+  print2f(n, n, u);
 
   kfree(u);
   kfree(v);

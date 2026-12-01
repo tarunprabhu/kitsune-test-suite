@@ -37,7 +37,7 @@ int main(int argc, char **argv) {
 
   init_array(n, L, x, b);
   kernel_trisolv(n, L, x, b);
-  print1(n, x);
+  print1f(n, x);
 
   kfree(L);
   kfree(x);

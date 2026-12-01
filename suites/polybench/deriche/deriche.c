@@ -118,7 +118,7 @@ int main(int argc, char **argv) {
 
   init_array(w, h, &alpha, imgIn, imgOut);
   kernel_deriche(w, h, alpha, imgIn, imgOut, y1, y2);
-  print2(w, h, imgOut);
+  print2f(w, h, imgOut);
 
   kfree(imgIn);
   kfree(imgOut);

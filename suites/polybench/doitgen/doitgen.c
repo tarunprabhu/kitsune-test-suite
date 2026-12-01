@@ -48,7 +48,7 @@ int main(int argc, char **argv) {
 
   init_array(nr, nq, np, A, C4);
   kernel_doitgen(nr, nq, np, A, C4, sum);
-  print3(nr, nq, np, A);
+  print3f(nr, nq, np, A);
 
   kfree(A);
   kfree(sum);

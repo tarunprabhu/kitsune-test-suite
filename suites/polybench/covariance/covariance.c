@@ -58,7 +58,7 @@ int main(int argc, char **argv) {
 
   init_array(m, n, &float_n, data);
   kernel_covariance(m, n, float_n, data, cov, mean);
-  print2(m, m, cov);
+  print2f(m, m, cov);
 
   kfree(data);
   kfree(cov);

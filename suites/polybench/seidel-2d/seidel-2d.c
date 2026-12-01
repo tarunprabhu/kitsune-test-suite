@@ -34,7 +34,7 @@ int main(int argc, char **argv) {
 
   init_array(n, A);
   kernel_seidel_2d(tsteps, n, A);
-  print2(n, n, A);
+  print2f(n, n, A);
 
   kfree(A);
 

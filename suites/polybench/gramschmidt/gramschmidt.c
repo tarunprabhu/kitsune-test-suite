@@ -61,7 +61,7 @@ int main(int argc, char **argv) {
 
   init_array(m, n, A, R, Q);
   kernel_gramschmidt(m, n, A, R, Q);
-  print2(m, n, A);
+  print2f(m, n, A);
 
   kfree(A);
   kfree(R);

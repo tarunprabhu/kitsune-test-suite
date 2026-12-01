@@ -54,7 +54,7 @@ int main(int argc, char **argv) {
 
   init_array(n, r);
   kernel_durbin(n, r, y);
-  print1(n, y);
+  print1f(n, y);
 
   kfree(r);
   kfree(y);

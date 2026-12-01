@@ -50,15 +50,17 @@ static void kernel_ludcmp(int n, float *A_p, float *b, float *x, float *y) {
   for (int i = 0; i < n; i++) {
     for (int j = 0; j < i; j++) {
       float w = A[i][j];
-      for (int k = 0; k < j; k++) {
-        w -= A[i][k] * A[k][j];
+      forall (int k = 0; k < j; k++) {
+        __kitsune_reduce(&w, KIT_SUB, A[i][k] * A[k][j]);
+        /* w -= A[i][k] * A[k][j]; */
       }
       A[i][j] = w / A[j][j];
     }
     for (int j = i; j < n; j++) {
       float w = A[i][j];
-      for (int k = 0; k < i; k++) {
-        w -= A[i][k] * A[k][j];
+      forall (int k = 0; k < i; k++) {
+        __kitsune_reduce(&w, KIT_SUB, A[i][k] * A[k][j]);
+        /* w -= A[i][k] * A[k][j]; */
       }
       A[i][j] = w;
     }
@@ -66,15 +68,17 @@ static void kernel_ludcmp(int n, float *A_p, float *b, float *x, float *y) {
 
   for (int i = 0; i < n; i++) {
     float w = b[i];
-    for (int j = 0; j < i; j++)
-      w -= A[i][j] * y[j];
+    forall (int j = 0; j < i; j++)
+      __kitsune_reduce(&w, KIT_SUB, A[i][j] * y[j]);
+      /* w -= A[i][j] * y[j]; */
     y[i] = w;
   }
 
   for (int i = n - 1; i >= 0; i--) {
     float w = y[i];
-    for (int j = i + 1; j < n; j++)
-      w -= A[i][j] * x[j];
+    forall (int j = i + 1; j < n; j++)
+      __kitsune_reduce(&w, KIT_SUB, A[i][j] * x[j]);
+      /* w -= A[i][j] * x[j]; */
     x[i] = w / A[i][i];
   }
 }
@@ -89,7 +93,7 @@ int main(int argc, char **argv) {
 
   init_array(n, A, b, x, y);
   kernel_ludcmp(n, A, b, x, y);
-  print1(n, x);
+  print1f(n, x);
 
   kfree(A);
   kfree(b);

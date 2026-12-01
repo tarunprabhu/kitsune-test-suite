@@ -37,7 +37,7 @@ int main(int argc, char **argv) {
 
   init_array(n, path);
   kernel_floyd_warshall(n, path);
-  print2(n, n, path);
+  print2f(n, n, path);
 
   kfree(path);
 

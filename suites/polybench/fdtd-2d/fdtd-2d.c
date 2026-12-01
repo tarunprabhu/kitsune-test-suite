@@ -59,7 +59,7 @@ int main(int argc, char **argv) {
 
   init_array(tmax, nx, ny, ex, ey, hz, _fict__);
   kernel_fdtd_2d(tmax, nx, ny, ex, ey, hz, _fict__);
-  print2(nx, ny, hz);
+  print2f(nx, ny, hz);
 
   kfree(ex);
   kfree(ey);

@@ -54,7 +54,7 @@ int main(int argc, char **argv) {
 
   init_array(n, &alpha, &beta, A, B, x);
   kernel_gesummv(n, alpha, beta, A, B, tmp, x, y);
-  print1(n, y);
+  print1f(n, y);
 
   kfree(A);
   kfree(B);

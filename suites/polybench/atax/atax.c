@@ -47,7 +47,7 @@ int main(int argc, char **argv) {
 
   init_array(m, n, A, x);
   kernel_atax(m, n, A, x, y, tmp);
-  print1(n, y);
+  print1f(n, y);
 
   kfree(A);
   kfree(x);

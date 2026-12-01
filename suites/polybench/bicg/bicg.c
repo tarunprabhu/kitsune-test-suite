@@ -20,9 +20,9 @@ static void init_array(int m, int n, float *A_p, float *r, float *p) {
 [[clang::noinline]]
 static void print_array(int m, int n, float *s, float *q) {
   printf("s\n");
-  print1(m, s);
+  print1f(m, s);
   printf("q\n");
-  print1(n, q);
+  print1f(n, q);
 }
 
 [[clang::noinline]]

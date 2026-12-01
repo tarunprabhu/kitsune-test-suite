@@ -56,7 +56,7 @@ int main(int argc, char **argv) {
 
   init_array(n, A, B);
   kernel_heat_3d(tsteps, n, A, B);
-  print3(n, n, n, A);
+  print3f(n, n, n, A);
 
   kfree(A);
 
