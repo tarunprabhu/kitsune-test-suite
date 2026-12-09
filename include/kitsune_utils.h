@@ -13,6 +13,27 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifndef __kitsune__
+
+// The definitions here allow some tests to be compiled with non-Kitsune
+// compilers. Obviously this will work best on code that use Kitsune-specific
+// constructs that can be overridden by the compiler being used. For instance,
+// passing -Dforall=for when compiling a test with gcc would allow a serial
+// version of the test to be built and run. This is mainly useful when debugging
+// Kitsune during development. In general, compiling the tests in this suite
+// with a non-Kitsune compiler is not supported, so this is only here for
+// convenience.
+static void kfree(void *ptr) { free(ptr); }
+static void *kalloc(unsigned long n) { return malloc(n); }
+static void *kmalloc(unsigned long n) { return kalloc(n); }
+static void *kcalloc(unsigned long n, unsigned long elemSize) {
+  void *ptr = kmalloc(n * elemSize);
+  memset(ptr, 0, n * elemSize);
+  return ptr;
+}
+
+#else // __kitsune__
+
 #include <kitsune.h>
 
 #define MOBILE __attribute__((kitsune_mobile))
@@ -22,19 +43,11 @@
 #define MOBILE_2F float *MOBILE *MOBILE
 
 __attribute__((malloc, noinline)) static void *kalloc(unsigned long n) {
-#ifdef __kitsune__
   return (void *)kitsune_mobile_alloc(n);
-#else
-  return malloc(n);
-#endif // ! __kitsune__
 }
 
 __attribute__((malloc, noinline)) static void *kmalloc(unsigned long n) {
-#ifdef __kitsune__
   return (void *)kitsune_mobile_alloc(n);
-#else
-  return malloc(n);
-#endif // ! __kitsune__
 }
 
 __attribute__((malloc, noinline)) static void *kcalloc(unsigned long n,
@@ -45,11 +58,7 @@ __attribute__((malloc, noinline)) static void *kcalloc(unsigned long n,
 }
 
 __attribute__((noinline)) static void kfree(void *ptr) {
-#ifdef __kitsune__
   kitsune_mobile_free(__kitsune_mobile_cast_unsafe(ptr));
-#else
-  free(ptr);
-#endif // ! __kitsune__
 }
 
 __attribute__((malloc, noinline)) static void *MOBILE kallocM(unsigned long n) {
@@ -72,7 +81,10 @@ __attribute__((noinline)) static void kfreeM(void *MOBILE ptr) {
   kitsune_mobile_free(ptr);
 }
 
+#endif // __kitsune__
+
 #ifdef __cplusplus
+
 #define DEFINE_PRINT(TYPE, SUFFIX, FMT)                                        \
   __attribute__((noinline)) static void print1##SUFFIX(int n,                  \
                                                        const TYPE *arr) {      \
@@ -96,7 +108,9 @@ __attribute__((noinline)) static void kfreeM(void *MOBILE ptr) {
         for (int k = 0; k < p; ++k)                                            \
           printf(FMT, arr[i][j][k]);                                           \
   }
-#else
+
+#else // ! __cplusplus
+
 #define DEFINE_PRINT(TYPE, SUFFIX, FMT)                                        \
   __attribute__((noinline)) static void print1##SUFFIX(int n,                  \
                                                        const TYPE *arr) {      \
@@ -120,6 +134,7 @@ __attribute__((noinline)) static void kfreeM(void *MOBILE ptr) {
         for (int k = 0; k < p; ++k)                                            \
           printf(FMT, arr[i][j][k]);                                           \
   }
+
 #endif // ! __cplusplus
 
 DEFINE_PRINT(float, f, "%0.7f\n")
