@@ -37,9 +37,10 @@ static void *kcalloc(unsigned long n, unsigned long elemSize) {
 #include <kitsune.h>
 
 #define MOBILE __attribute__((kitsune_mobile))
-#define MOBILE_1I int *MOBILE
+#define MOBILE_1I int32_t *MOBILE
 #define MOBILE_1F float *MOBILE
 #define MOBILE_1G double *MOBILE
+#define MOBILE_1L int64_t *MOBILE
 #define MOBILE_2F float *MOBILE *MOBILE
 
 __attribute__((malloc, noinline)) static void *kalloc(unsigned long n) {
